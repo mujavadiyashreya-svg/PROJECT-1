@@ -1,0 +1,135 @@
+/* ============================================================
+   slideshow.css — Full screen public display
+   Save at: visitor_slideshow/assets/css/slideshow.css
+   ============================================================ */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    background: #000000;
+    overflow: hidden;
+    cursor: none;
+    font-family: 'DM Sans', system-ui, sans-serif;
+}
+
+/* ── Slideshow container ──────────────────────────── */
+#slideshow {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: #000000;
+}
+
+/* ── Individual slide ─────────────────────────────── */
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1000ms ease-in-out;
+    z-index: 1;
+}
+
+.slide.active {
+    opacity: 1;
+    z-index: 2;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ── Visitor name caption ─────────────────────────── */
+.slide-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 80px 48px 40px;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.80) 0%,
+        rgba(0, 0, 0, 0.00) 100%
+    );
+    color: #ffffff;
+    z-index: 3;
+}
+
+.slide-caption .visitor-name {
+    font-size: 2.2rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.slide-caption .upload-time {
+    font-size: 0.9rem;
+    opacity: 0.55;
+    margin-top: 6px;
+}
+
+/* ── Progress bar at the bottom ──────────────────── */
+#progress-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    width: 0%;
+    background: rgba(255, 255, 255, 0.85);
+    z-index: 100;
+    transition: none;
+}
+
+/* ── Empty state ──────────────────────────────────── */
+#empty-state {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.4);
+    text-align: center;
+    gap: 16px;
+    z-index: 50;
+}
+
+.empty-icon {
+    font-size: 4rem;
+}
+
+.empty-title {
+    font-size: 1.6rem;
+    font-weight: 300;
+}
+
+.empty-sub {
+    font-size: 0.95rem;
+    max-width: 400px;
+    line-height: 1.6;
+}
+
+/* ── Photo counter top right ──────────────────────── */
+#photo-counter {
+    position: fixed;
+    top: 20px;
+    right: 28px;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.85rem;
+    z-index: 100;
+    font-variant-numeric: tabular-nums;
+}
